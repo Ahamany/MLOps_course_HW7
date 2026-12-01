@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from homework!")
+"""MLflow and ONNX practice."""
