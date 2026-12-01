@@ -1,16 +1,16 @@
 [project]
 name = "homework"
 version = "0.1.0"
-description = "Add your description here"
+description = "MLflow model registry and ONNX export practice"
 readme = "README.md"
 authors = [
     { name = "Ahamany", email = "yangalinismail@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
-
-[project.scripts]
-homework = "homework:main"
+dependencies = [
+    "mlflow>=3.5,<4",
+    "scikit-learn>=1.6,<2",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
