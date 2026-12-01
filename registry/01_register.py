@@ -1,4 +1,5 @@
 import argparse
+import os
 
 import mlflow
 import mlflow.sklearn
@@ -21,6 +22,8 @@ def main() -> None:
         features, targets, test_size=0.25, random_state=42, stratify=targets
     )
 
+    # Keep the exported model environment independent of the ONNX toolchain.
+    os.environ.setdefault("MLFLOW_UV_AUTO_DETECT", "false")
     configure_tracking()
     mlflow.set_experiment(EXPERIMENT_NAME)
     with mlflow.start_run() as run:
