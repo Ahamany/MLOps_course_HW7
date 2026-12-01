@@ -1,5 +1,6 @@
 import argparse
 import os
+from importlib.metadata import version
 
 import mlflow
 import mlflow.sklearn
@@ -36,6 +37,11 @@ def main() -> None:
             model,
             name="model",
             registered_model_name=MODEL_NAME,
+            serialization_format="skops",
+            pip_requirements=[
+                *mlflow.sklearn.get_default_pip_requirements(include_skops=True),
+                f"numpy=={version('numpy')}",
+            ],
             input_example=X_test[:1],
         )
 
